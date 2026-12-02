@@ -1,0 +1,125 @@
+body {
+  background-color: #f4f6fb;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-weight: 700;
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Сторінка входу ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+  padding: 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* ---------- Список завдань ---------- */
+.task-item {
+  border-left: 4px solid transparent;
+  transition: box-shadow 0.15s;
+}
+
+.task-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.task-item.kind-assignment { border-left-color: #0d6efd; }
+.task-item.kind-personal { border-left-color: #6f42c1; }
+
+.task-item.is-done .task-title {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+.deadline-overdue {
+  color: #dc3545;
+  font-weight: 600;
+}
+
+/* ---------- Статистика ---------- */
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-card .stat-icon {
+  font-size: 2rem;
+  opacity: 0.25;
+}
+
+/* ---------- Календар ---------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-head {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #6c757d;
+  padding: 0.25rem 0;
+}
+
+.calendar-day {
+  background: #fff;
+  border-radius: 0.5rem;
+  min-height: 100px;
+  padding: 0.35rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.calendar-day:hover { border-color: #cfe2ff; }
+.calendar-day.other-month { background: #f8f9fa; color: #adb5bd; }
+.calendar-day.today .day-number {
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 50%;
+}
+.calendar-day.selected { border-color: #0d6efd; }
+
+.day-number {
+  display: inline-block;
+  width: 1.7rem;
+  height: 1.7rem;
+  line-height: 1.7rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.calendar-event {
+  display: block;
+  font-size: 0.72rem;
+  padding: 1px 5px;
+  margin-top: 2px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .calendar-day { min-height: 60px; }
+  .calendar-event { font-size: 0; height: 6px; padding: 0; }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мої завдання — StudySpace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h1 class="h3 page-title mb-0">Мої завдання</h1>
+      <button class="btn btn-primary" id="newTaskBtn">
+        <i class="bi bi-plus-lg"></i> Особисте завдання
+      </button>
+    </div>
+
+    <!-- Фільтри -->
+    <div class="card mb-3">
+      <div class="card-body row g-2">
+        <div class="col-12 col-md-3">
+          <input type="search" class="form-control" id="searchInput" placeholder="Пошук за назвою...">
+        </div>
+        <div class="col-6 col-md-3">
+          <select class="form-select" id="typeFilter">
+            <option value="all">Усі типи</option>
+            <option value="assignment">Від викладачів</option>
+            <option value="personal">Особисті</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select class="form-select" id="subjectFilter">
+            <option value="all">Усі предмети</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-3">
+          <select class="form-select" id="statusFilter">
+            <option value="all">Усі статуси</option>
+            <option value="active">Активні</option>
+            <option value="overdue">Прострочені</option>
+            <optgroup label="Завдання викладачів">
+              <option value="pending">Очікує здачі</option>
+              <option value="submitted">На перевірці</option>
+              <option value="graded">Оцінено</option>
+            </optgroup>
+            <optgroup label="Особисті">
+              <option value="todo">Не розпочато</option>
+              <option value="in_progress">В роботі</option>
+              <option value="done">Виконано</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-muted small mb-2" id="resultCount"></p>
+    <div id="taskList">
+      <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+    </div>
+  </main>
+
+  <!-- Модальне вікно: особисте завдання -->
+  <div class="modal fade" id="taskModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="taskForm">
+        <div class="modal-header">
+          <h5 class="modal-title" id="taskModalTitle">Нове завдання</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="taskTitle">Назва *</label>
+            <input class="form-control" id="taskTitle" required maxlength="150">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="taskSubject">Предмет</label>
+            <input class="form-control" id="taskSubject" list="subjectList" maxlength="100">
+            <datalist id="subjectList"></datalist>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="taskDescription">Опис</label>
+            <textarea class="form-control" id="taskDescription" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="taskDeadline">Дедлайн</label>
+            <input type="datetime-local" class="form-control" id="taskDeadline">
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label" for="taskPriority">Пріоритет</label>
+              <select class="form-select" id="taskPriority">
+                <option value="low">Низький</option>
+                <option value="medium" selected>Середній</option>
+                <option value="high">Високий</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="taskStatus">Статус</label>
+              <select class="form-select" id="taskStatus">
+                <option value="todo">Не розпочато</option>
+                <option value="in_progress">В роботі</option>
+                <option value="done">Виконано</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Скасувати</button>
+          <button type="submit" class="btn btn-primary">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: завдання викладача та здача роботи -->
+  <div class="modal fade" id="assignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="assignmentTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="assignmentInfo"></div>
+
+          <form id="submitForm" class="mt-3">
+            <h6 class="fw-semibold">Моя робота</h6>
+            <div class="mb-2">
+              <label class="form-label" for="answerText">Відповідь</label>
+              <textarea class="form-control" id="answerText" rows="4" placeholder="Текст відповіді або коментар до роботи"></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="answerLink">Посилання (GitHub, Google Drive тощо)</label>
+              <input type="url" class="form-control" id="answerLink" placeholder="https://...">
+            </div>
+            <button type="submit" class="btn btn-success" id="submitBtn">
+              <i class="bi bi-send"></i> Здати роботу
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>
